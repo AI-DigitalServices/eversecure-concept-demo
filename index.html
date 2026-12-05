@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EverSecure Planning | What-If Plan Experience Concept</title>
+<style>
+:root{--ink:#172b36;--muted:#607078;--cream:#f7f5ef;--paper:#fffefa;--sage:#dce7df;--green:#315e55;--gold:#c59b58;--line:#e4e5df;--soft:#eef2ed;--blue:#dce7e9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+button,input{font:inherit}.serif{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.03em}
+.topbar{padding:16px 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(255,254,250,.88);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.02em}.mark{width:34px;height:34px;border:1.5px solid var(--green);border-radius:50%;display:grid;place-items:center;color:var(--green);font-family:Georgia;font-size:19px}.brand small{display:block;font-weight:500;color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.topnote{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 12px}
+.wrap{max-width:1160px;margin:auto;padding:0 26px}.hero{padding:74px 0 54px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.eyebrow{color:var(--green);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(42px,6vw,70px);line-height:1.02;margin:18px 0 22px;font-weight:500}
+.lead{font-size:18px;max-width:610px;color:#52636a}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{border:0;border-radius:5px;padding:13px 19px;background:var(--green);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:transparent;color:var(--green);border:1px solid #9aada4}.btn:hover{filter:brightness(.94)}
+.hero-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:28px;box-shadow:0 18px 55px rgba(28,48,46,.07);position:relative}
+.hero-card:before{content:"";position:absolute;inset:12px;border:1px solid #edf0e9;border-radius:8px;pointer-events:none}
+.card-inner{position:relative}.minihead{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.big-number{font-family:Georgia;font-size:54px;line-height:1;margin:13px 0 5px}.progress{height:8px;background:#e9ede7;border-radius:99px;overflow:hidden;margin:20px 0 8px}.progress span{display:block;width:68%;height:100%;background:var(--green);border-radius:99px}
+.statrow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.pill{display:inline-flex;background:var(--sage);color:var(--green);padding:5px 9px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.section{padding:58px 0;border-top:1px solid var(--line)}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
+h2{font-size:clamp(29px,4vw,42px);line-height:1.1;font-weight:500;margin:8px 0}.sub{color:var(--muted);max-width:600px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:22px}.tile .num{font-family:Georgia;font-size:28px;color:var(--gold)}.tile h3{margin:8px 0;font-size:16px}.tile p{margin:0;color:var(--muted);font-size:13px}
+.demo{background:#eaf0eb;border-radius:14px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:250px 1fr;gap:24px}
+.steps{display:flex;flex-direction:column;gap:8px}.step{background:transparent;border:1px solid transparent;text-align:left;padding:12px;border-radius:7px;color:#53645f;cursor:pointer}.step.active{background:var(--paper);border-color:#d7e0d7;color:var(--ink);font-weight:800}.step small{display:block;font-size:10px;opacity:.75;margin-top:3px}
+.panel{background:var(--paper);border:1px solid #dce4dc;border-radius:10px;padding:clamp(18px,3vw,30px);min-height:330px}
+.panel h3{font-family:Georgia;font-weight:500;font-size:28px;margin:5px 0 7px}.panel p{color:var(--muted);font-size:13px}.question{padding:14px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}.question strong{display:block;font-size:13px;margin-bottom:9px}
+.options{display:flex;gap:8px;flex-wrap:wrap}.option{border:1px solid var(--line);border-radius:6px;padding:8px 11px;background:white;color:var(--ink);font-size:12px;cursor:pointer}.option.selected{background:var(--sage);border-color:#91aa9d;color:var(--green);font-weight:800}
+.panel-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;align-items:center}.hint{font-size:11px;color:var(--muted)}
+.scoregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.score{padding:14px;background:#f5f6f1;border-radius:7px}.score b{font-size:23px;font-family:Georgia;display:block}.score span{font-size:11px;color:var(--muted)}
+.resultbox{background:#f7f5ef;border-left:3px solid var(--gold);padding:16px;margin:16px 0}.resultbox h4{margin:0 0 6px}.resultbox ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:#52636a}
+.planpreview{border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:18px}.planhead{background:var(--ink);color:white;padding:20px}.planbody{padding:20px}.planitem{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.planitem:last-child{border:0}.dot{width:27px;height:27px;background:var(--sage);border-radius:50%;display:grid;place-items:center;color:var(--green);font-weight:800;font-size:12px}
+.membership{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}.membercard{background:var(--ink);color:white;border-radius:12px;padding:28px}.membercard p{color:#d1ddda}.emailcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px}.emailrow{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:13px}.emailrow:last-child{border:0}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.flowbox{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 12px;text-align:center}.flowbox b{display:block;font-size:12px}.flowbox span{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.foot{padding:32px 0 50px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.disclaimer{font-size:11px;color:#65736f;background:#f0f1eb;border-radius:7px;padding:13px 15px;margin-top:18px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:1fr}.demo{grid-template-columns:1fr}.steps{display:grid;grid-template-columns:repeat(2,1fr)}.membership{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.sectionhead{display:block}}
+@media(max-width:480px){.wrap{padding:0 17px}.topbar{padding:12px 17px}.topnote{font-size:9px}.flow{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.big-number{font-size:46px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark">E</div><div>EverSecure Planning<small>Prepare with intention</small></div></div>
+  <div class="topnote">Interactive concept · Not a live service</div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <div>
+    <div class="eyebrow">A clearer path from insight to action</div>
+    <h1 class="serif">Life doesn't come with instructions.<br><i>But you can leave them.</i></h1>
+    <p class="lead">A proposed digital experience that turns a customer's answers into a thoughtful, personalized What-If Plan — then keeps members connected through a useful, ongoing email service.</p>
+    <div class="actions"><button class="btn" onclick="document.getElementById('experience').scrollIntoView()">Explore the experience</button><button class="btn secondary" onclick="document.getElementById('architecture').scrollIntoView()">View the system flow</button></div>
+  </div>
+  <aside class="hero-card"><div class="card-inner">
+    <div class="minihead">Illustrative customer snapshot</div>
+    <div class="big-number">$29</div><div style="font-size:13px;color:var(--muted)">One-time What-If Plan purchase</div>
+    <div class="progress"><span></span></div><div class="statrow"><span>Questionnaire completed</span><b>Illustrative</b></div>
+    <div style="margin-top:24px;display:flex;gap:8px;flex-wrap:wrap"><span class="pill">Personalized insights</span><span class="pill">Digital delivery</span></div>
+    <p style="margin-top:18px">From a guided questionnaire to a structured plan, delivered automatically after purchase.</p>
+  </div></aside>
+</section>
+
+<section class="section">
+  <div class="sectionhead"><div><div class="eyebrow">The customer promise</div><h2 class="serif">Organize. Prepare. Share.</h2></div><p class="sub">The digital journey should reflect the calm, practical and personal tone of EverSecure Planning — making an important topic feel approachable, not overwhelming.</p></div>
+  <div class="grid">
+    <article class="tile"><div class="num">01</div><h3>Organize</h3><p>Help customers identify the important information, people, documents and practical details that matter in their situation.</p></article>
+    <article class="tile"><div class="num">02</div><h3>Prepare</h3><p>Use structured answers and transparent criteria to highlight areas that may need attention and suggest useful next steps.</p></article>
+    <article class="tile"><div class="num">03</div><h3>Share</h3><p>Deliver a personal plan digitally, with clear actions customers can revisit and share with the people they choose.</p></article>
+  </div>
+</section>
+
+<section class="section" id="experience">
+ <div class="sectionhead"><div><div class="eyebrow">Prototype walkthrough</div><h2 class="serif">See how a What-If Plan could work</h2></div><p class="sub">Try the sample questionnaire. The scoring and recommendations below are illustrative placeholders, not EverSecure's approved assessment criteria.</p></div>
+ <div class="demo">
+  <nav class="steps" aria-label="Demo steps">
+   <button class="step active" data-step="0" onclick="go(0)">01 · Questionnaire<small>Customer shares context</small></button>
+   <button class="step" data-step="1" onclick="go(1)">02 · Evaluation<small>Rules identify gaps</small></button>
+   <button class="step" data-step="2" onclick="go(2)">03 · Personalization<small>Content is assembled</small></button>
+   <button class="step" data-step="3" onclick="go(3)">04 · Delivery<small>Plan arrives by email</small></button>
+  </nav>
+  <div class="panel" id="demoPanel">
+   <div id="screen0">
+    <div class="minihead">Step 1 · Customer intake</div><h3>Let's start with what matters to you.</h3><p>A short, guided questionnaire captures the customer's situation. These sample questions demonstrate the interaction only.</p>
+    <div class="question"><strong>1. If someone needed to step in, would they know where to find your important documents?</strong><div class="options"><button class="option" data-q="docs" data-v="yes">Yes, clearly</button><button class="option" data-q="docs" data-v="some">Some are organized</button><button class="option" data-q="docs" data-v="no">Not yet</button></div></div>
+    <div class="question"><strong>2. Have you identified the people who should know your wishes?</strong><div class="options"><button class="option" data-q="people" data-v="yes">Yes</button><button class="option" data-q="people" data-v="some">Partly</button><button class="option" data-q="people" data-v="no">Not yet</button></div></div>
+    <div class="question"><strong>3. Is there a clear place to find key account and bill information?</strong><div class="options"><button class="option" data-q="accounts" data-v="yes">Yes</button><button class="option" data-q="accounts" data-v="some">Some details</button><button class="option" data-q="accounts" data-v="no">Not yet</button></div></div>
+    <div class="panel-actions"><span class="hint">Choose one answer in each question.</span><button class="btn" onclick="evaluateAnswers()">Evaluate sample answers →</button></div>
+   </div>
+   <div id="screen1" hidden><div class="minihead">Step 2 · Rules-based evaluation</div><h3>Your answers become structured insights.</h3><p>In implementation, each answer maps to Mel-approved criteria, scores and recommendation rules. The sample below uses placeholder weights.</p><div class="scoregrid" id="scores"></div><div class="resultbox"><h4>Illustrative areas to consider</h4><ul id="gaps"></ul></div><div class="panel-actions"><span class="hint">Example logic only — final criteria require client approval.</span><button class="btn" onclick="go(2)">Build the plan →</button></div></div>
+   <div id="screen2" hidden><div class="minihead">Step 3 · Personalized content assembly</div><h3>A plan shaped around the customer's answers.</h3><p>The system combines approved content blocks and recommendations based on the evaluation results. AI may assist with clear wording, while the underlying rules remain controlled and testable.</p><div class="planpreview"><div class="planhead"><div class="minihead" style="color:#cbd8d1">YOUR ILLUSTRATIVE PLAN</div><div class="serif" style="font-size:27px;margin-top:6px">Your What-If Plan</div><div style="font-size:12px;color:#d1ddda">A practical starting point for greater clarity</div></div><div class="planbody" id="planItems"></div></div><div class="panel-actions"><span class="hint">Structured, personalized and ready for delivery.</span><button class="btn" onclick="go(3)">Preview delivery →</button></div></div>
+   <div id="screen3" hidden><div class="minihead">Step 4 · Automated fulfillment</div><h3>Delivered — without manual plan creation.</h3><p>After successful payment and completed processing, the customer receives a secure email with access to their personalized plan.</p><div class="resultbox"><h4><span style="color:var(--green)">✓</span> What the customer receives</h4><ul><li>Payment confirmation and receipt details</li><li>A personalized What-If Plan link or PDF</li><li>Clear next steps and a way to revisit the plan</li></ul></div><div class="panel-actions"><button class="btn secondary" onclick="go(0)">Restart walkthrough</button><span class="hint">Prototype only · No payment or email is sent.</span></div></div>
+  </div>
+ </div>
+ <div class="disclaimer">Prototype note: The questions, scores, categories, and recommendations shown here are fictional examples to demonstrate the workflow. Final questionnaire wording, scoring criteria, plan content, security requirements and professional review boundaries must be supplied or approved by EverSecure Planning.</div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><div><div class="eyebrow">A separate customer journey</div><h2 class="serif">The membership keeps the relationship going.</h2></div><p class="sub">The membership is not a physical-product store. It is a recurring subscription for ongoing email-based value, with billing and subscriber status managed separately from the one-time plan purchase.</p></div>
+ <div class="membership">
+  <div class="membercard"><div class="pill" style="background:#dce7df;color:#315e55">Recurring membership</div><h3 class="serif" style="font-size:32px;font-weight:500;margin:20px 0 10px">Useful guidance, delivered consistently.</h3><p>Members subscribe, receive confirmation, and are added to the appropriate email audience. Subscription events keep their membership status and email permissions in sync.</p><div style="border-top:1px solid #49615e;margin-top:22px;padding-top:18px;font-size:12px;color:#d1ddda">Billing cadence and membership benefits to be confirmed with EverSecure.</div></div>
+  <div class="emailcard"><div class="minihead">Illustrative member inbox</div><h3 class="serif" style="font-size:25px;font-weight:500">Your EverSecure updates</h3><div class="emailrow"><span><b>Welcome to the membership</b><br><small style="color:var(--muted)">Subscription confirmed</small></span><span class="pill">Sent</span></div><div class="emailrow"><span><b>This month's planning prompt</b><br><small style="color:var(--muted)">Scheduled member email</small></span><span class="pill">Queued</span></div><div class="emailrow"><span><b>Your subscription renewal</b><br><small style="color:var(--muted)">Billing event and status sync</small></span><span class="pill">Tracked</span></div><div class="emailrow"><span><b>Payment issue / cancellation</b><br><small style="color:var(--muted)">Update status and follow policy</small></span><span class="pill">Managed</span></div></div>
+ </div>
+</section>
+
+<section class="section" id="architecture">
+ <div class="sectionhead"><div><div class="eyebrow">Behind the experience</div><h2 class="serif">One connected system. Two distinct products.</h2></div><p class="sub">The implementation will use the simplest reliable stack that fits the current website, payment provider, email platform and membership requirements.</p></div>
+ <div class="flow">
+  <div class="flowbox"><b>Website & forms</b><span>Product pages, intake, consent and customer data</span></div>
+  <div class="flowbox"><b>Payments</b><span>One-time purchase and recurring subscription events</span></div>
+  <div class="flowbox"><b>Automation layer</b><span>Routing, validation, retries and status updates</span></div>
+  <div class="flowbox"><b>Rules & content</b><span>Scoring, gap mapping and approved plan blocks</span></div>
+  <div class="flowbox"><b>Email & delivery</b><span>Plan access, member email and lifecycle messages</span></div>
+ </div>
+ <div class="disclaimer">Architecture is intentionally technology-neutral at this stage. Final tools will be selected after auditing the existing GoDaddy setup, current integrations, data handling needs, payment options and subscription requirements. Customer information and generated plans must be handled with appropriate access controls, retention rules and secure delivery.</div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><div><div class="eyebrow">Implementation roadmap</div><h2 class="serif">From discovery to dependable operations.</h2></div></div>
+ <div class="grid">
+  <article class="tile"><div class="num">01</div><h3>Discover & design</h3><p>Audit the website and tools; map both customer journeys; define questionnaire, scoring specification, content model and technical architecture.</p></article>
+  <article class="tile"><div class="num">02</div><h3>Build What-If automation</h3><p>Implement intake, payment confirmation, scoring rules, personalized plan assembly, delivery and exception handling.</p></article>
+  <article class="tile"><div class="num">03</div><h3>Build membership automation</h3><p>Configure recurring billing events, subscriber status, member email delivery, cancellations and failed-payment handling.</p></article>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <article class="tile"><div class="num">04</div><h3>Test & launch</h3><p>Run end-to-end scenarios, verify outputs and emails, test edge cases, document workflows and launch with agreed acceptance criteria.</p></article>
+  <article class="tile"><div class="num">05</div><h3>Manage & improve</h3><p>Monitor automation health, resolve issues, review delivery and subscription events, and make agreed optimizations under a support plan.</p></article>
+  <article class="tile"><div class="num">+</div><h3>Growth layer</h3><p>After launch: landing-page optimization, lead capture, email nurture, content and customer acquisition campaigns as a separate scope.</p></article>
+ </div>
+</section>
+<footer class="foot"><span>EverSecure Planning · Proposed digital experience</span><span>Prepared as a discussion prototype · December 2026</span></footer>
+</main>
+<script>
+const answers={docs:null,people:null,accounts:null};let current=0;
+document.querySelectorAll('.option').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.q;answers[q]=b.dataset.v;document.querySelectorAll('.option[data-q="'+q+'"]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));
+function go(n){current=n;document.querySelectorAll('.step').forEach((x,i)=>x.classList.toggle('active',i===n));for(let i=0;i<4;i++)document.getElementById('screen'+i).hidden=i!==n;}
+function evaluateAnswers(){
+ if(Object.values(answers).some(v=>!v)){alert('Please select an answer for each sample question first.');return;}
+ const score=v=>v==='yes'?2:v==='some'?1:0;
+ const items=[['Documents',answers.docs],['People & wishes',answers.people],['Accounts & bills',answers.accounts]];
+ const total=items.reduce((s,x)=>s+score(x[1]),0);
+ document.getElementById('scores').innerHTML=items.map(x=>`<div class="score"><b>${score(x[1])}/2</b><span>${x[0]}</span></div>`).join('');
+ const gaps=items.filter(x=>x[1]!=='yes');
+ document.getElementById('gaps').innerHTML=gaps.length?gaps.map(x=>`<li>Review and organize: ${x[0].toLowerCase()}.</li>`).join(''):'<li>Your sample answers indicate these areas are already organized. Review them periodically.</li>';
+ const recs=items.map((x,i)=>({name:x[0],v:x[1],action:x[1]==='yes'?'Keep this information current and make sure the right person knows where to find it.':x[1]==='some'?'Gather missing details and choose one secure place to keep them.':'Start by identifying the key information, relevant contacts and a practical place to organize them.'}));
+ document.getElementById('planItems').innerHTML=recs.map((r,i)=>`<div class="planitem"><div class="dot">${i+1}</div><div><b>${r.name}</b><div style="font-size:12px;color:var(--muted);margin-top:4px">${r.action}</div></div></div>`).join('');
+ go(1);
+}
+</script>
+</body></html>
